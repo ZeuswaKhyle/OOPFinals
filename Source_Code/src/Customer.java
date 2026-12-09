@@ -4,9 +4,11 @@ public class Customer extends User {
 
     private ArrayList<FoodItem> foodCart;
     private ArrayList<Integer> foodQuantities;
+    private int customerId;
 
-    public Customer(String userName) {
+    public Customer(int customerId, String userName) {
         super(userName);
+        this.customerId = customerId;
         foodCart = new ArrayList<>();
         foodQuantities = new ArrayList<>();
 
@@ -22,7 +24,13 @@ public class Customer extends User {
         System.out.println("[2] View Cart");
         System.out.println("[3] Remove Item from Cart");
         System.out.println("[4] Clear Cart");
-        System.out.println("[5] Return to Main Menu");
+        System.out.println("[5] Check Order Status");
+        System.out.println("[6] Return to Main Menu");
+    }
+
+    // ID
+    public int getCustomerId() {
+        return customerId;
     }
 
     public int getAvailableStock(FoodItem item) {

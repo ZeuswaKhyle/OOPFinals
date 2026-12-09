@@ -1,17 +1,20 @@
 
 // Ordering System
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
 
-        // Stpres all available food items and confirmed customer orders.
+        // Stores all available food items, confirmed orders, and registered customer.
         ArrayList<FoodItem> foodItems = new ArrayList<>();
         ArrayList<Order> orders = new ArrayList<>();
+        HashMap<Integer, Customer> customers = new HashMap<>();
 
         // Keeps track of the order ID.
         int nextOrderId = 1;
+        int nextCustomerId = 1;
 
         Scanner sc = new Scanner(System.in);
 
@@ -22,7 +25,7 @@ public class Main {
         // 1st argument = FoodId, 2nd = Food Name, 3rd = Price, Fourth = Stock, Last =
         // Category
         foodItems.add(new FoodItem(1, "Diwata Chicken", 120, 15, "Main Dish"));
-        foodItems.add(new FoodItem(2, "Crispy Pork Sisig ", 99, 10, "Main Dish"));
+        foodItems.add(new FoodItem(2, "Crispy Pork Sisig", 99, 10, "Main Dish"));
         foodItems.add(new FoodItem(3, "Sizzling Liempo", 105, 5, "Main Dish"));
 
         foodItems.add(new FoodItem(4, "Iced Tea", 20, 15, "Drinks"));
@@ -82,8 +85,11 @@ public class Main {
 
                     }
 
-                    Customer customer = new Customer(customerName);
+                    Customer customer = new Customer(nextCustomerId, customerName);
+                    customers.put(nextCustomerId, customer);
+                    nextCustomerId++;
 
+                    System.out.println("Your Customer ID is: " + customer.getCustomerId());
                     boolean isCustomerMenuRunning = true;
 
                     // Keeps the customer menu running until the customer chooses to return.
@@ -92,12 +98,12 @@ public class Main {
                         // Displays the available customer menu
                         customer.displayMenu();
 
-                        System.out.print("\nEnter your choice (1-5): ");
+                        System.out.print("\nEnter your choice (1-6): ");
                         String customerInput = sc.nextLine();
 
-                        // Checks if the customer enters a number from 1 to 5.
-                        if (!customerInput.matches("[1-5]")) {
-                            System.out.println("Invalid input. Please enter a number from 1 to 5.");
+                        // Checks if the customer enters a number from 1 to 6.
+                        if (!customerInput.matches("[1-6]")) {
+                            System.out.println("Invalid input. Please enter a number from 1 to 6.");
                             continue;
                         }
 
@@ -118,7 +124,7 @@ public class Main {
                                     String foodInput = sc.nextLine();
                                     int foodNumberChoice;
 
-                                    // Checks if the input is zero or a positive whole numbers.
+                                    // Checks if the input is zero or a positive whole number.
                                     if (!foodInput.matches("0|[1-9][0-9]*")) {
                                         System.out.println("Invalid input. Please enter a valid food number.");
                                         continue;
@@ -372,12 +378,74 @@ public class Main {
                                     System.out.println("Invalid input. Cart was not cleared.");
                                 }
                             }
-                            // Returns the customer to the main menu.
+
                             case 5 -> {
+                                // Displays the order status section.
+                                System.out.println("========================================");
+                                System.out.println("    ===== CHECK ORDER STATUS =====");
+                                System.out.println("========================================");
+
+                                int enteredCustomerId = 0;
+                                boolean isCancelled = false;
+
+                                while (true) {
+                                    System.out.print("Enter your Customer ID (0 to cancel): ");
+                                    String customerIdInput = sc.nextLine();
+
+                                    if (customerIdInput.equals("0")) {
+                                        System.out.println("Order status checking cancelled.");
+                                        isCancelled = true;
+                                        break;
+                                    }
+
+                                    if (!customerIdInput.matches("[1-9][0-9]*")) {
+                                        System.out.println("Invalid Customer ID. Please enter a valid number.");
+                                        continue;
+                                    }
+
+                                    try {
+                                        // Converts the entered Customer ID from string into an integer.
+                                        // Prevents errors if the customer enters invalid answer.
+                                        enteredCustomerId = Integer.parseInt(customerIdInput);
+                                    } catch (NumberFormatException e) {
+                                        System.out.println("Invalid Customer ID. Please enter a number.");
+                                        continue;
+                                    }
+
+                                    Customer foundCustomer = customers.get(enteredCustomerId);
+
+                                    if (foundCustomer == null) {
+                                        System.out.println("Customer ID not found. Please try again.");
+                                        continue;
+                                    }
+                                    break;
+
+                                }
+
+                                if (!isCancelled) {
+                                    boolean hasOrders = false;
+
+                                    for (Order order : orders) {
+                                        if (order.getCustomerId() == enteredCustomerId) {
+                                            order.displayOrderStatus();
+                                            hasOrders = true;
+                                        }
+                                    }
+
+                                    if (!hasOrders) {
+                                        System.out.println("You don't have any confirmed orders yet.");
+                                    }
+
+                                }
+
+                            }
+
+                            // Returns the customer to the main menu.
+                            case 6 -> {
                                 isCustomerMenuRunning = false;
                             }
                             // Handles the invalid customer menu input.
-                            default -> System.out.println("Invalid choice. Please enter a number from 1 to 5.");
+                            default -> System.out.println("Invalid choice. Please enter a number from 1 to 6.");
 
                         }
                     }

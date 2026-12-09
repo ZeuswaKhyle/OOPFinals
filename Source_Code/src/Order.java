@@ -42,6 +42,11 @@ public class Order {
         return customer;
     }
 
+    // Returns the Customer ID of the customer who placed the order.
+    public int getCustomerId() {
+        return customer.getCustomerId();
+    }
+
     // Returns a copy of the list of ordered food items.
     public ArrayList<FoodItem> getOrderedItems() {
         return new ArrayList<>(orderedItems);
