@@ -5,16 +5,8 @@ public class Customer extends User {
     private ArrayList<FoodItem> foodCart;
     private ArrayList<Integer> foodQuantities;
 
-    public Customer() {
-        super();
-        foodCart = new ArrayList<>();
-        foodQuantities = new ArrayList<>();
-    }
-
-    public Customer(int userId, String userName) {
-        setUserId(userId);
-        setUserName(userName);
-
+    public Customer(String userName) {
+        super(userName);
         foodCart = new ArrayList<>();
         foodQuantities = new ArrayList<>();
 
@@ -23,7 +15,9 @@ public class Customer extends User {
     // Displays customer menu
     @Override
     public void displayMenu() {
-        System.out.println("===== Customer Menu =====");
+        System.out.println("========================================");
+        System.out.println("       ===== CUSTOMER MENU =====");
+        System.out.println("========================================");
         System.out.println("[1] View Food Menu");
         System.out.println("[2] View Cart");
         System.out.println("[3] Remove Item from Cart");
@@ -47,9 +41,11 @@ public class Customer extends User {
         // foodNumber is for display purpose.
         // To make it easy for customer to choose a dish.
         int foodNumber = 1;
-        System.out.println("===== FOOD MENU =====");
+        System.out.println("========================================");
+        System.out.println("       ===== FOOD MENU =====");
+        System.out.println("========================================");
         System.out.println();
-        System.out.println("----- MAIN DISH -----");
+        System.out.println("       ----- MAIN DISH -----");
 
         // Using enhanced for loop
         // Displays main dishes and its information
@@ -62,7 +58,7 @@ public class Customer extends User {
             }
         }
 
-        System.out.println("\n----- DRINKS -----");
+        System.out.println("\n        ----- DRINKS -----");
 
         // Using enhanced for loop
         // Displays drinks and its information
@@ -75,7 +71,7 @@ public class Customer extends User {
             }
         }
 
-        System.out.println("\n----- SOUP -----");
+        System.out.println("\n         ----- SOUP -----");
 
         // Using enhanced for loop
         // Displays soups and its information
@@ -203,7 +199,8 @@ public class Customer extends User {
     }
 
     public void displayCartSummary() {
-        System.out.println("===== CUSTOMER ORDER SUMMARY =====");
+        System.out.println("========================================");
+        System.out.println("   ===== CUSTOMER ORDER SUMMARY =====");
 
         // The for loop is used to check every food inside the cart.
         for (int i = 0; i < foodCart.size(); i++) {
@@ -220,12 +217,12 @@ public class Customer extends User {
 
         }
 
-        System.out.println("==============================");
+        System.out.println("========================================");
         System.out.println("Total Amount: PHP" + calculateTotal());
     }
 
     public void displayCartForRemoval() {
-        System.out.println("===== YOUR CART =====");
+        System.out.println("          ===== YOUR CART =====");
 
         for (int i = 0; i < foodCart.size(); i++) {
             FoodItem item = foodCart.get(i);

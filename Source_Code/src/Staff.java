@@ -8,25 +8,31 @@ public class Staff extends User {
 
     // Constructor: creates a staff member with an ID and a name.
     // super(...) sends the ID and name to the User constructor.
-    public Staff(int userId, String userName) {
-        super(userId, userName);
+    public Staff(String userName) {
+        super(userName);
     }
 
     // Displays the staff menu.
     // @Override means we replace the abstract displayMenu() from User.
     @Override
     public void displayMenu() {
-        System.out.println("===== Staff Menu =====");
+        System.out.println("========================================");
+        System.out.println("         ===== STAFF MENU =====");
+        System.out.println("========================================");
         System.out.println("[1] Pending Orders");
         System.out.println("[2] All Orders");
         System.out.println("[3] Manage Stock");
-        System.out.println("[4] Logout");
+        System.out.println("[4] Update Order Status");
+        System.out.println("[5] Logout");
     }
 
     // Displays only the orders that have the status "Pending".
     // The orders list is the shared list from Main.
     public void displayPendingOrders(ArrayList<Order> orders) {
-        System.out.println("===== PENDING ORDERS =====");
+
+        System.out.println("========================================");
+        System.out.println("       ===== PENDING ORDERS =====");
+        System.out.println("========================================");
 
         // This variable remembers if we found at least one pending order.
         boolean foundPending = false;
@@ -44,15 +50,19 @@ public class Staff extends User {
         // If no pending order was found, tell the staff.
         if (!foundPending) {
             System.out.println("There are no pending orders.");
+            System.out.println();
         }
     }
 
     // Displays every order, no matter what the status is.
     public void displayAllOrders(ArrayList<Order> orders) {
-        System.out.println("===== ALL ORDERS =====");
+        System.out.println("========================================");
+        System.out.println("       ===== ALL ORDERS =====");
+        System.out.println("========================================");
 
         if (orders.isEmpty()) {
             System.out.println("There are no orders yet.");
+            System.out.println();
             return; // Stop the method here.
         }
 
@@ -76,9 +86,11 @@ public class Staff extends User {
         // Show the orders first so the staff can see the Order IDs.
         displayAllOrders(orders);
 
-        int orderId;
+        int orderId = 0;
+        Order selectedOrder = null;
 
-        while (true) {
+        while (selectedOrder == null) {
+
             System.out.print("Enter the Order ID to update (0 to cancel): ");
             String text = sc.nextLine();
 
@@ -86,7 +98,7 @@ public class Staff extends User {
             try {
                 orderId = Integer.parseInt(text.trim());
             } catch (NumberFormatException e) {
-                System.out.print("Invalid input. Please enter a number.");
+                System.out.println("Invalid input. Please enter a number.");
                 continue;
             }
 
@@ -100,24 +112,16 @@ public class Staff extends User {
                 continue;
             }
 
-            break;
-
-        }
-
-        // Search for the order with the same ID.
-        // null means "nothing found yet".
-        Order selectedOrder = null;
-
-        for (Order order : orders) {
-            if (order.getOrderId() == orderId) {
-                selectedOrder = order;
-                break; // Stop the loop. We found it.
+            for (Order order : orders) {
+                if (order.getOrderId() == orderId) {
+                    selectedOrder = order;
+                    break;
+                }
             }
-        }
 
-        if (selectedOrder == null) {
-            System.out.println("Order not found.");
-            return;
+            if (selectedOrder == null) {
+                System.out.println("Order not found. Please try again.");
+            }
         }
 
         // Find the next status from the current status.
@@ -146,7 +150,9 @@ public class Staff extends User {
     // Displays each food name and its available stock.
     // The number before each food is used when staff selects a food.
     public void displayFoodStock(ArrayList<FoodItem> foodItems) {
-        System.out.println("===== FOOD STOCK =====");
+        System.out.println("========================================");
+        System.out.println("     ===== MANAGE FOOD STOCK =====");
+        System.out.println("========================================");
 
         for (int i = 0; i < foodItems.size(); i++) {
             FoodItem item = foodItems.get(i);
@@ -165,6 +171,8 @@ public class Staff extends User {
         int foodNumber;
 
         while (true) {
+            System.out.println("========================================");
+            System.out.println("Select a food item to add stock.");
             System.out.print("Select a food number (0 to cancel): ");
             String foodText = sc.nextLine();
 
@@ -196,7 +204,7 @@ public class Staff extends User {
         int quantity;
 
         while (true) {
-            System.out.print("Enter quantity to add (1-1000, 0 to cancel).");
+            System.out.print("Enter quantity to add (1-1000, 0 to cancel): ");
             String quantityText = sc.nextLine();
 
             try {

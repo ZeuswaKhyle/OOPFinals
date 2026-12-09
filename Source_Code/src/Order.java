@@ -64,9 +64,8 @@ public class Order {
 
     // Displays all the information about the order.
     public void displayOrderDetails() {
-        System.out.println("===== ORDER DETAILS =====");
+        System.out.println("       ===== ORDER DETAILS =====");
         System.out.println("Order ID: " + orderId);
-        System.out.println("Customer ID: " + customer.getUserId());
         System.out.println("Customer Name: " + customer.getUserName());
         System.out.println("-------------------------");
 
