@@ -120,7 +120,7 @@ public class Main {
                                     // Displays all available food items.
                                     customer.displayFoodMenu(foodItems);
 
-                                    System.out.print("\nEnter food number (0 to return): ");
+                                    System.out.print("\nEnter food number (0 to return to customer menu): ");
                                     String foodInput = sc.nextLine();
                                     int foodNumberChoice;
 
@@ -141,6 +141,7 @@ public class Main {
 
                                     // Returns to the customer menu when the customer enters 0.
                                     if (foodNumberChoice == 0) {
+                                        System.out.println("Returning to customer menu...");
                                         isSelectingFood = false;
                                         isReturningToCustomerMenu = true;
                                         continue;

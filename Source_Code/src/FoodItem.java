@@ -5,6 +5,7 @@ public class FoodItem {
     private String foodName;
     private double price;
     private int stock;
+    private int storageStock = 100;
     private String category;
 
     // Constructor.
@@ -57,16 +58,19 @@ public class FoodItem {
         return stock;
     }
 
+    public int getStorageStock() {
+        return storageStock;
+    }
+
     public String getCategory() {
         return category;
     }
 
-    // Adding stock to a food item.
-    // Returns true if quantity is greater than 0, add the input value then store
-    // the updated value in stock variable. Else, return false.
+    // Checks the quantity and transfers the stock from storage to available stock.
     public boolean addStock(int quantity) {
-        if (quantity > 0) {
+        if (quantity > 0 && quantity <= 100 && quantity <= storageStock) {
             stock += quantity;
+            storageStock -= quantity;
             return true;
         }
 
@@ -74,8 +78,7 @@ public class FoodItem {
     }
 
     // Reduce stock when there is a confirmed order.
-    // Return true if the quantity is greater than 0 and is less than or equal to
-    // the number of available stock. Else, return false.
+    // Returns true if the quantity is valid and enough stock is available.
     public boolean reduceStock(int quantity) {
         if (quantity > 0 && quantity <= stock) {
             stock -= quantity;
@@ -85,7 +88,7 @@ public class FoodItem {
         return false;
     }
 
-    // Checks if the item has available stock.
+    // Checks if the item has available stock for the requested quantity.
     public boolean hasEnoughStock(int quantity) {
         if (quantity > 0 && quantity <= stock) {
             return true;

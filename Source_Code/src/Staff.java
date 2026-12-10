@@ -2,8 +2,8 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 // Staff is a type of User, so it uses "extends User".
-// Staff handles orders and food stock. It does NOT own any lists.
-// The shared lists from Main are given to each method as parameters.
+// Staff manages the orders and food stock.
+// It uses the shared list from Main class instead of creating its own lists.
 public class Staff extends User {
 
     // Constructor: creates a staff member with an ID and a name.
@@ -157,14 +157,19 @@ public class Staff extends User {
         for (int i = 0; i < foodItems.size(); i++) {
             FoodItem item = foodItems.get(i);
             // i starts at 0, so we show i + 1 to start the list at 1.
-            System.out.println((i + 1) + ". " + item.getFoodName()
-                    + " - Stock: " + item.getStock());
+            System.out.println((i + 1) + ". " + item.getFoodName() + " - Available: " + item.getStock() + " | Storage: "
+                    + item.getStorageStock());
         }
     }
 
     // Lets staff choose a food item and add stock to it.
-    // Only quantities from 1 to 1000 are accepted.
+    // Only quantities from 1 to 100 are accepted.
     public void manageFoodStock(ArrayList<FoodItem> foodItems, Scanner sc) {
+
+        if (foodItems.isEmpty()) {
+            System.out.println("There are no food items available.");
+            return;
+        }
 
         displayFoodStock(foodItems);
 
@@ -176,10 +181,15 @@ public class Staff extends User {
             System.out.print("Select a food number (0 to cancel): ");
             String foodText = sc.nextLine();
 
+            if (!foodText.trim().matches("0|[1-9][0-9]*")) {
+                System.out.println("Invalid input. Please enter a valid food number.");
+                continue;
+            }
+
             try {
                 foodNumber = Integer.parseInt(foodText.trim());
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid food number.");
+                System.out.println("Invalid input. Food number is too large.");
                 continue;
             }
 
@@ -200,17 +210,34 @@ public class Staff extends User {
         // Lists start at index 0, so we subtract 1.
         // This is the SAME FoodItem object that customers see.
         FoodItem selectedFood = foodItems.get(foodNumber - 1);
+        System.out.println("");
+        System.out.println("Selected food: " + selectedFood.getFoodName());
+        System.out.println(
+                "Available stock: " + selectedFood.getStock() + " | Storage stock: " + selectedFood.getStorageStock());
+
+        System.out.println("");
+
+        if (selectedFood.getStorageStock() == 0) {
+            System.out.println(
+                    "Sorry, there are no more " + selectedFood.getFoodName() + " items available in the storage.");
+            return;
+        }
 
         int quantity;
 
         while (true) {
-            System.out.print("Enter quantity to add (1-1000, 0 to cancel): ");
+            System.out.print("Enter quantity to add (1-100, 0 to cancel): ");
             String quantityText = sc.nextLine();
+
+            if (!quantityText.trim().matches("0|[1-9][0-9]*")) {
+                System.out.println("Invalid input. Quantity must be a whole number and must be without leading zeros.");
+                continue;
+            }
 
             try {
                 quantity = Integer.parseInt(quantityText.trim());
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a number.");
+                System.out.println("Invalid input. Quantity is too large.");
                 continue;
             }
 
@@ -220,8 +247,14 @@ public class Staff extends User {
             }
 
             // Check the allowed range.
-            if (quantity < 1 || quantity > 1000) {
-                System.out.println("Quantity must be from 1 to 1000.");
+            if (quantity < 1 || quantity > 100) {
+                System.out.println("Quantity must be from 1 to 100.");
+                continue;
+            }
+
+            if (quantity > selectedFood.getStorageStock()) {
+                System.out.println("Sorry, there is not enough stock in storage. Available storage stock: "
+                        + selectedFood.getStorageStock());
                 continue;
             }
 
@@ -229,20 +262,28 @@ public class Staff extends User {
 
         }
 
-        System.out.print("Are you sure you want to add " + quantity + " stock to " + selectedFood.getFoodName()
-                + "? (Yes/No): ");
+        while (true) {
+            System.out.print("Are you sure you want to transfer " + quantity
+                    + " items from storage to available stock for "
+                    + selectedFood.getFoodName() + "? (Yes/No): ");
 
-        String confirmation = sc.nextLine();
+            String confirmation = sc.nextLine().trim();
 
-        if (!confirmation.equalsIgnoreCase("Yes")) {
-            System.out.println("Stock update cancelled.");
-            return;
+            if (confirmation.equalsIgnoreCase("Yes")) {
+                break;
+            } else if (confirmation.equalsIgnoreCase("No")) {
+                System.out.println("Stock update cancelled.");
+                return;
+            } else {
+                System.out.println("Invalid input. Please enter Yes or No.");
+            }
         }
 
-        // addStock() changes the shared FoodItem object.
+        // Transfers the requested quantity from storage to available stock.
         if (selectedFood.addStock(quantity)) {
-            System.out.println("Added " + quantity + " to " + selectedFood.getFoodName()
-                    + ". New stock: " + selectedFood.getStock());
+            System.out.println("Transferred " + quantity + " to " + selectedFood.getFoodName()
+                    + ". New available stock: "
+                    + selectedFood.getStock() + " | Remaining storage stock: " + selectedFood.getStorageStock());
         } else {
             System.out.println("Stock could not be added.");
         }
